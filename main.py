@@ -8,6 +8,7 @@ from scipy.interpolate import griddata
 import plotly.graph_objects as go
 
 
+@st.cache_data(ttl=900, show_spinner="Fetching stock data...")
 def get_stock_data(ticker_symbol="SPY", period="1y"):
     stock = yf.Ticker(ticker_symbol)
     spot_prices = stock.history(period=period)["Close"].to_frame()
@@ -23,11 +24,13 @@ def get_stock_data(ticker_symbol="SPY", period="1y"):
 
     if spot_price is None:
         raise ValueError(f"No data available for ticker {ticker_symbol}. Please check the ticker symbol or try again later.")
-    
-    return stock, spot_prices, spot_price
+
+    return spot_prices, spot_price
 
 
-def get_options_data(stock):
+@st.cache_data(ttl=900, show_spinner="Fetching options chain...")
+def get_options_data(ticker_symbol):
+    stock = yf.Ticker(ticker_symbol)
     expiration_dates = stock.options
     calls_dict = {date: stock.option_chain(date).calls for date in expiration_dates}
 

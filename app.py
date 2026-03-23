@@ -18,7 +18,7 @@ dividend_yield = st.sidebar.number_input('Dividend Yield', min_value=0.0, max_va
 option_type = st.sidebar.selectbox('Select Strike Price or Moneyness', ['Strike Price', 'Moneyness'])
 
 #Retrieve the spot price dynamically to set up the slider range
-stock, spot_prices, spot_price = m.get_stock_data(ticker)
+spot_prices, spot_price = m.get_stock_data(ticker)
 
 # Set a dynamic percentage range for the slider to cover a broad enough strike price range
 dynamic_min_percentage = 20  # 20% of the spot price
@@ -44,7 +44,7 @@ max_strike_price = spot_price * max_percentage
 
 
 # Get options data using the ticker specified by the user
-calls_data, expiration_dates = m.get_options_data(stock)
+calls_data, expiration_dates = m.get_options_data(ticker)
 
 # Filter the calls data using the calculated strike price range
 filtered_calls_data = m.filter_calls_data(calls_data, spot_price, min_strike_price, max_strike_price)
